@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aya Affaki | Data & IA pour l'industrie</title>
+<meta name="description" content="Portfolio d'Aya Affaki, étudiante en Bachelor Ingénierie des Données & BI : pipelines de données, maintenance prédictive, diagnostic de pannes par IA.">
+<meta name="theme-color" content="#0b1418">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b1418'/><polyline points='8,58 28,58 38,30 50,78 62,44 72,58 92,58' fill='none' stroke='%2322d3ee' stroke-width='7' stroke-linejoin='round' stroke-linecap='round'/></svg>">
+<style>
+:root{--bg:#0a1317;--panel:#101e24;--panel2:#142830;--line:#1f3a44;--ink:#e3f1f4;--muted:#8fa9b0;--cy:#22d3ee;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px;opacity:.22;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%)}
+body::after{content:"";position:fixed;left:0;right:0;height:140px;top:-140px;z-index:-1;background:linear-gradient(to bottom,transparent,rgba(34,211,238,.07),transparent);animation:scan 9s linear infinite;pointer-events:none}
+@keyframes scan{to{transform:translateY(calc(100vh + 280px))}}
+a{color:var(--cy)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono)}
+nav{position:sticky;top:0;z-index:10;background:rgba(10,19,23,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.status{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav li a{text-decoration:none;color:var(--muted);font-size:14px;white-space:nowrap}nav li a:hover{color:var(--cy)}
+.hero{padding:56px 0 30px}
+.hero .wrap.top{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center}
+.tag{display:inline-block;font-family:var(--mono);font-size:12.5px;color:var(--cy);border:1px solid var(--cy);padding:4px 12px;border-radius:99px}
+h1{font-size:clamp(38px,6.4vw,64px);line-height:1.05;margin:16px 0 8px}
+h1 span{background:linear-gradient(90deg,var(--cy),#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.typed{font-family:var(--mono);font-size:clamp(16px,2.2vw,21px);color:var(--ok);min-height:1.6em;margin:0 0 14px}
+.typed::after{content:"▌";animation:blink 1s steps(2) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--muted);max-width:560px;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--cy);color:var(--cy);transition:.2s}
+.btn.main{background:var(--cy);color:#04262c}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(34,211,238,.25)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.mon{padding:14px}
+.mon-h{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:8px;gap:8px;flex-wrap:wrap}
+#chartBox{position:relative;height:170px}
+canvas{width:100%;height:100%;display:block}
+.alarm{font-family:var(--mono);font-size:12px;padding:2px 10px;border-radius:99px;border:1px solid var(--ok);color:var(--ok);transition:.25s}
+.alarm.bad{border-color:var(--bad);color:var(--bad);background:rgba(248,113,113,.12);animation:flash .5s infinite alternate}
+@keyframes flash{to{opacity:.55}}
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.g{background:var(--panel2);border-radius:10px;padding:10px;text-align:center}
+.g svg{width:74px;height:74px}
+.g .v{font-family:var(--mono);font-size:15px;font-weight:700;fill:var(--ink)}
+.g .l{font-size:11.5px;color:var(--muted)}
+.note{font-size:11.5px;color:var(--muted);font-family:var(--mono);margin:8px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:34px 0 0}
+.stat{padding:16px;text-align:center}
+.stat b{display:block;font-family:var(--mono);font-size:clamp(26px,4vw,34px);color:var(--cy)}
+.stat span{font-size:13px;color:var(--muted)}
+section{padding:52px 0}
+h2{font-size:27px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+h2 .n{font-family:var(--mono);font-size:13px;color:var(--cy);border:1px solid var(--line);padding:2px 8px;border-radius:6px}
+.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;gap:16px}.g3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.skill{padding:18px;border-left:4px solid var(--cy);transition:.25s}
+.skill:hover{transform:translateY(-4px);border-color:var(--ok);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.skill h3{margin:0 0 6px;font-size:17px}.skill p{margin:0 0 8px;font-size:14.5px;color:#c4d8dd}
+.proof{font-family:var(--mono);font-size:12px;color:var(--muted)}.proof b{color:var(--cy)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);background:var(--panel2);color:#c4d8dd;font-size:12px;padding:3px 10px;border-radius:6px;border:1px solid var(--line)}
+.proj{padding:20px;display:flex;flex-direction:column;gap:10px;transition:.25s}
+.proj:hover{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 12px 30px rgba(0,0,0,.4)}
+.proj h3{margin:0;font-size:20px}
+.state{font-family:var(--mono);font-size:12px;color:#04262c;background:var(--cy);border-radius:99px;padding:2px 10px;align-self:flex-start}
+.state.wip{background:transparent;color:var(--warn);border:1px solid var(--warn)}
+.meta{font-size:13px;color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;padding:10px;background:var(--bg);border-radius:8px;border:1px dashed var(--line)}
+.flow span{border:1px solid var(--line);color:var(--muted);padding:3px 9px;border-radius:6px;transition:.35s}
+.flow span.on{background:var(--cy);color:#04262c;border-color:var(--cy);box-shadow:0 0 14px rgba(34,211,238,.5)}
+.flow i{color:var(--line);font-style:normal}
+.proj dl{margin:0;font-size:14.5px}
+.proj dt{font-family:var(--mono);font-weight:700;color:var(--cy);font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-top:8px}
+.proj dd{margin:2px 0 0;color:#c4d8dd}
+.small{padding:16px}.small b{display:block;margin-bottom:4px}.small p{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:24px}
+.tl .it{position:relative;margin-bottom:26px}
+.tl .it::before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--cy);box-shadow:0 0 12px var(--cy)}
+.tl .when{font-family:var(--mono);font-size:12.5px;color:var(--cy)}.tl h3{margin:0;font-size:17px}.tl p{margin:3px 0 0;font-size:14.5px;color:var(--muted)}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
+.cert{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;font-size:14.5px;transition:.2s}
+.cert:hover{border-color:var(--ok)}.cert a{font-family:var(--mono);font-size:12px;white-space:nowrap}
+.contact{text-align:center}.contact .btns{justify-content:center}.contact h2{justify-content:center}
+footer{padding:26px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);font-family:var(--mono)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+@media (max-width:860px){.hero .wrap.top{grid-template-columns:1fr}.status{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="status"><span class="dot"></span>SYSTÈME EN LIGNE</div>
+<ul><li><a href="#apropos">À propos</a></li><li><a href="#competences">Compétences</a></li><li><a href="#projets">Projets</a></li><li><a href="#parcours">Parcours</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+
+<header class="hero"><div class="wrap top">
+<div>
+<span class="tag">Stage de 3 mois recherché pour ma soutenance de Bachelor</span>
+<h1>Aya <span>Affaki</span></h1>
+<p class="typed" id="typed" aria-live="polite"></p>
+<p class="lead">Je transforme des données de machines en outils utilisables : un pipeline qui tourne seul, un assistant qui répond à un mécanicien, une alerte qui arrive à temps.</p>
+<div class="btns">
+<a class="btn main" href="CV_Aya_Affaki.pdf" download>Télécharger mon CV</a>
+<a class="btn" href="#projets">Voir mes projets</a>
+<a class="btn" href="https://github.com/AYAAFFAKI" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/aya-affaki/" target="_blank" rel="noopener">LinkedIn</a>
+</div></div>
+
+<div class="panel mon" aria-label="Simulation d'un capteur de machine">
+<div class="mon-h"><span>CAPTEUR · VIBRATION (simulation)</span><span class="alarm" id="alarm">NORMAL</span></div>
+<div id="chartBox"><canvas id="sig"></canvas></div>
+<div class="gauges">
+<div class="g"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="#1f3a44" stroke-width="8"/><circle id="ring" cx="40" cy="40" r="32" fill="none" stroke="#34d399" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="12" transform="rotate(-90 40 40)"/><text id="hv" x="40" y="45" text-anchor="middle" class="v">94%</text></svg><div class="l">Santé machine</div></div>
+<div class="g"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="#1f3a44" stroke-width="8"/><circle id="ring2" cx="40" cy="40" r="32" fill="none" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="90" transform="rotate(-90 40 40)"/><text id="tv" x="40" y="45" text-anchor="middle" class="v">62°C</text></svg><div class="l">Température</div></div>
+<div class="g"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="#1f3a44" stroke-width="8"/><circle id="ring3" cx="40" cy="40" r="32" fill="none" stroke="#fbbf24" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="110" transform="rotate(-90 40 40)"/><text id="pv" x="40" y="45" text-anchor="middle" class="v">7,2</text></svg><div class="l">Pression (bar)</div></div>
+</div>
+<p class="note">Animation de démonstration : un seuil, une anomalie détectée, une alerte. C'est l'idée de mes projets.</p>
+</div>
+</div>
+<div class="wrap">
+<div class="stats">
+<div class="panel stat rv"><b data-to="10000" data-fmt="int">0</b><span>relevés de machines dans mon pipeline Airflow</span></div>
+<div class="panel stat rv"><b data-to="1.5" data-fmt="dec" data-suf=" M">0</b><span>relevés de capteurs rejoués (MetroPT-3)</span></div>
+<div class="panel stat rv"><b data-to="90" data-fmt="int" data-pre="+" data-suf=" %">0</b><span>de précision diagnostique (TruckMind)</span></div>
+<div class="panel stat rv"><b data-to="11" data-fmt="int">0</b><span>certifications vérifiables en ligne</span></div>
+</div></div>
+</header>
+
+<main>
+<section id="apropos"><div class="wrap rv">
+<h2><span class="n">01</span>À propos</h2>
+<p class="sub">Étudiante à l'École Supérieure de Technologie de Tétouan</p>
+<div class="panel" style="padding:20px"><p style="margin:0;color:#c4d8dd">Première de ma promotion au DUT en Intelligence Artificielle, je poursuis en Bachelor Ingénierie des Données et Business Intelligence (2026-2027). Mes projets suivent toujours le même chemin : récupérer des données de machines, les rendre fiables, puis en faire un outil utile. Je veux appliquer cette démarche dans une entreprise industrielle.</p></div>
+</div></section>
+
+<section id="competences"><div class="wrap">
+<h2 class="rv"><span class="n">02</span>Compétences</h2>
+<p class="sub rv">Chaque compétence est reliée à un projet que vous pouvez vérifier.</p>
+<div class="grid g3">
+<div class="panel skill rv"><h3>Pipelines de données</h3><p>Ingestion, contrôle de la qualité, couches Bronze / Silver / Gold, reprise après erreur (Airflow, Docker).</p><div class="proof"><b>Preuve :</b> pipeline AI4I, application DataOps</div></div>
+<div class="panel skill rv"><h3>Données en temps réel</h3><p>Rejeu de flux de capteurs vers une base répartie sur plusieurs serveurs (MongoDB, sharding).</p><div class="proof"><b>Preuve :</b> MetroPT-3, 1,5 M de relevés</div></div>
+<div class="panel skill rv"><h3>Diagnostic de pannes par IA</h3><p>Assistant qui lit capteurs et manuels techniques et propose un diagnostic (RAG, LLM, agents).</p><div class="proof"><b>Preuve :</b> TruckMind, +90 % de précision</div></div>
+<div class="panel skill rv"><h3>Maintenance prédictive</h3><p>Préparation et suivi de données de machines pour détecter les anomalies et prévoir les pannes.</p><div class="proof"><b>Preuve :</b> AI4I 2020, MetroPT-3</div></div>
+<div class="panel skill rv"><h3>Tableaux de bord et BI</h3><p>Suivi des alertes et des indicateurs pour les équipes (Metabase, Streamlit, Power BI).</p><div class="proof"><b>Preuve :</b> dashboard Chart.js, Metabase, Olist</div></div>
+<div class="panel skill rv"><h3>Fiabilité et méthode</h3><p>Tests automatisés, validation des données, documentation des décisions, travail en équipe.</p><div class="proof"><b>Preuve :</b> plus de 60 tests pytest, projets à 3 et à 6</div></div>
+</div>
+<p class="rv" style="margin:22px 0 8px"><b>Outils</b></p>
+<div class="chips rv"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Airflow</span><span class="chip">Docker</span><span class="chip">Spark</span><span class="chip">scikit-learn</span><span class="chip">PyTorch</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">ChromaDB</span><span class="chip">Metabase</span><span class="chip">Power BI</span><span class="chip">Git / GitHub</span></div>
+</div></section>
+
+<section id="projets"><div class="wrap">
+<h2 class="rv"><span class="n">03</span>Projets</h2>
+<p class="sub rv">Pour chaque projet : le besoin, la solution et le résultat, avec le code sur GitHub. Le schéma s'anime pour montrer le chemin des données.</p>
+<div class="grid g2">
+
+<article class="panel proj rv"><span class="state">Stage, avr. à juin 2026</span>
+<h3>TruckMind : diagnostic embarqué pour camions Volvo</h3>
+<div class="meta">Smart Automation Technologies, Tanger</div>
+<div class="flow"><span>Question</span><i>→</i><span>Agent LangGraph</span><i>→</i><span>SQLite ou ChromaDB</span><i>→</i><span>LLM</span><i>→</i><span>Réponse + alerte</span></div>
+<dl><dt>Besoin</dt><dd>Aider un conducteur ou un mécanicien à comprendre une alerte ou un code d'erreur sans chercher à la main dans les manuels.</dd>
+<dt>Solution</dt><dd>Un agent qui choisit où chercher (données capteurs et historique en SQLite, ou manuels techniques en ChromaDB) puis rédige la réponse avec un LLM. Tableau de bord de flotte avec alertes rouge, jaune et vert, recherche dans plus de 3 000 codes OBD-II, simulateur de camion.</dd>
+<dt>Résultat</dt><dd>Plus de 90 % de précision diagnostique et 94,7 % de fiabilité des notifications automatiques.</dd></dl>
+<div class="chips"><span class="chip">LangGraph</span><span class="chip">RAG</span><span class="chip">ChromaDB</span><span class="chip">SQLite</span><span class="chip">Groq / Qwen3-32b</span><span class="chip">Flask</span></div>
+<a href="https://github.com/AYAAFFAKI/TruckMind-Diagnostic-IA-Embarqu-" target="_blank" rel="noopener">Voir le code sur GitHub</a></article>
+
+<article class="panel proj rv"><span class="state">Bachelor, 2026</span>
+<h3>Application DataOps de maintenance industrielle</h3>
+<div class="meta">Application web Flask + SQLite, lancée avec une seule commande</div>
+<div class="flow"><span>CSV, TXT, JSON</span><i>→</i><span>Landing</span><i>→</i><span>Bronze</span><i>→</i><span>Validation</span><i>→</i><span>Silver</span><i>→</i><span>Gold</span><i>→</i><span>Alertes</span><i>→</i><span>Notifications</span></div>
+<dl><dt>Besoin</dt><dd>Lancer, suivre et contrôler le pipeline de maintenance prédictive depuis une application web, sans outil d'orchestration externe.</dd>
+<dt>Solution</dt><dd>Un orchestrateur écrit en Python (reprises avec délai croissant, limite de temps, état de chaque étape), un pipeline en cinq modes (exécution complète, recalcul sur une période, jours manquants, retraitement d'une catégorie ou d'un fichier), une quarantaine qui garde la cause du rejet de chaque fichier invalide, des notifications internes et une connexion avec mots de passe hachés.</dd>
+<dt>Résultat</dt><dd>Cinq pages (lancer avec suivi en direct, exécutions avec SLA, données en lecture seule, notifications, dashboard à six graphiques) et plus de 60 tests automatisés.</dd></dl>
+<div class="chips"><span class="chip">Flask</span><span class="chip">SQLite</span><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Chart.js</span><span class="chip">pytest</span><span class="chip">Conda</span></div>
+<a href="https://github.com/AYAAFFAKI/dataops-maintenance-industrielle" target="_blank" rel="noopener">Voir le code sur GitHub</a></article>
+
+<article class="panel proj rv"><span class="state">Bachelor, 2026</span>
+<h3>Pipeline de données pour la maintenance prédictive</h3>
+<div class="meta">Jeu de données AI4I 2020 : 10 000 relevés, 339 pannes</div>
+<div class="flow"><span>Fichiers + API</span><i>→</i><span>Contrôle qualité</span><i>→</i><span>Bronze</span><i>→</i><span>Silver</span><i>→</i><span>Gold</span><i>→</i><span>Metabase + alertes</span></div>
+<dl><dt>Besoin</dt><dd>Transformer des relevés de machines en données fiables et exploitables pour la maintenance prédictive.</dd>
+<dt>Solution</dt><dd>Ingestion par fichiers et par API, contrôle de la qualité, données invalides mises de côté, organisation en trois couches (Bronze, Silver, Gold).</dd>
+<dt>Résultat</dt><dd>Un pipeline qui se relance après erreur, envoie des alertes par e-mail, alimente des tableaux de bord Metabase et est vérifié par des tests automatisés.</dd></dl>
+<div class="chips"><span class="chip">Airflow 3</span><span class="chip">Docker</span><span class="chip">SQLite</span><span class="chip">Metabase</span><span class="chip">n8n</span><span class="chip">pytest</span></div>
+<a href="https://github.com/AYAAFFAKI/predictive-maintenance-data-pipeline" target="_blank" rel="noopener">Voir le code sur GitHub</a></article>
+
+<article class="panel proj rv"><span class="state wip">Bachelor, 2026, en cours</span>
+<h3>Pipeline temps réel sur un compresseur de métro</h3>
+<div class="meta">Jeu de données MetroPT-3 : 1,5 million de relevés, 15 capteurs</div>
+<div class="flow"><span>Rejeu des relevés</span><i>→</i><span>Insertion en flux</span><i>→</i><span>MongoDB réparti</span><i>→</i><span>Mesures</span></div>
+<dl><dt>Besoin</dt><dd>Savoir à quelle vitesse une architecture en flux peut détecter les pannes d'un compresseur de métro.</dd>
+<dt>Solution</dt><dd>Rejeu des relevés vers un cluster MongoDB réparti sur plusieurs serveurs (replica set, sharding).</dd>
+<dt>Résultat</dt><dd>En cours : mesures définies (délai de détection, fausses alarmes, pannes manquées, vitesse de traitement).</dd></dl>
+<div class="chips"><span class="chip">MongoDB</span><span class="chip">Docker Compose</span><span class="chip">Python</span></div>
+<a href="https://github.com/AYAAFFAKI/metropt-streaming-mongodb" target="_blank" rel="noopener">Voir le code sur GitHub</a></article>
+
+<article class="panel proj rv"><span class="state">Bachelor, 2026, équipe de 6</span>
+<h3>Olist : retards de livraison et avis clients</h3>
+<div class="meta">45 101 commandes de 2017</div>
+<div class="flow"><span>Données Olist</span><i>→</i><span>Nettoyage</span><i>→</i><span>PostgreSQL + MongoDB</span><i>→</i><span>Tableau de bord</span></div>
+<dl><dt>Besoin</dt><dd>Comprendre si les retards de livraison pèsent sur les avis des clients.</dd>
+<dt>Ma part</dt><dd>La base MongoDB des produits (avec replica set) et l'analyse exploratoire des données.</dd>
+<dt>Résultat</dt><dd>Un projet d'équipe avec deux bases (PostgreSQL et MongoDB), des données nettoyées et un tableau de bord Streamlit.</dd></dl>
+<div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Streamlit</span></div></article>
+</div>
+
+<h3 class="rv" style="margin:36px 0 12px">Projets du DUT en IA</h3>
+<div class="grid g3">
+<div class="panel small rv"><b>RAG Studio</b><p>Questions-réponses sur des documents avec un LLM.</p><a href="https://github.com/AYAAFFAKI/RAG_Studio" target="_blank" rel="noopener">GitHub</a></div>
+<div class="panel small rv"><b>Heart Risk Predictor</b><p>Prédiction du risque cardiovasculaire avec suivi des données et des modèles (MLOps).</p><a href="https://github.com/AYAAFFAKI/HeartRiskPredictorRemote" target="_blank" rel="noopener">GitHub</a> · <a href="https://dagshub.com/AYAAFFAKI/HeartRiskPredictorRemote" target="_blank" rel="noopener">DagsHub</a></div>
+<div class="panel small rv"><b>Diabetes Diagnosis</b><p>Prédiction du diabète à partir de données médicales.</p><a href="https://github.com/AYAAFFAKI/Diabetes-diagnosis" target="_blank" rel="noopener">GitHub</a></div>
+<div class="panel small rv"><b>AutoPrep.AI</b><p>Automatisation de la préparation des données, en équipe de 3, compétition Huawei Developer.</p><a href="https://github.com/ZEINEBCHAKIB/HUAWEI_COMPETITION_PROJECT_AutoPrep.AI" target="_blank" rel="noopener">GitHub</a></div>
+<div class="panel small rv"><b>AI Runway Creator</b><p>Projet de fin d'études : boutique de mode en ligne avec essayage virtuel par IA (FastAPI, PostgreSQL, n8n, Stripe).</p></div>
+</div>
+</div></section>
+
+<section id="parcours"><div class="wrap">
+<h2 class="rv"><span class="n">04</span>Parcours</h2><p class="sub rv">&nbsp;</p>
+<div class="tl">
+<div class="it rv"><span class="when">2026 - 2027</span><h3>Bachelor Ingénierie des Données &amp; Business Intelligence</h3><p>École Supérieure de Technologie de Tétouan</p></div>
+<div class="it rv"><span class="when">Avr. à juin 2026</span><h3>Stage technique en IA</h3><p>Smart Automation Technologies, Tanger : projet TruckMind.</p></div>
+<div class="it rv"><span class="when">2024 - 2026</span><h3>DUT Intelligence Artificielle (première de ma promotion)</h3><p>École Supérieure de Technologie de Tétouan</p></div>
+<div class="it rv"><span class="when">Juin 2025</span><h3>Stage d'initiation</h3><p>Fromageries Bel Maroc, Tanger : réseau et virtualisation au service informatique.</p></div>
+<div class="it rv"><span class="when">2023 - 2024</span><h3>Baccalauréat Sciences Mathématiques B</h3><p>Lycée Technique Moulay Youssef, Tanger</p></div>
+</div></div></section>
+
+<section id="certifications"><div class="wrap">
+<h2 class="rv"><span class="n">05</span>Certifications</h2><p class="sub rv">Chaque certificat est vérifiable en ligne.</p>
+<div class="certs">
+<div class="panel cert rv"><span>Deep Learning with PyTorch</span><a href="https://learn.365datascience.com/c/061c6eeace/" target="_blank" rel="noopener">Voir le certificat</a></div>
+<div class="panel cert rv"><span>The Machine Learning Process A-Z</span><a href="https://learn.365datascience.com/c/7a816c2458/" target="_blank" rel="noopener">Voir le certificat</a></div>
+<div class="panel cert rv"><span>Machine Learning Deep Dive</span><a href="https://learn.365datascience.com/c/ebb5f02927/" target="_blank" rel="noopener">Voir le certificat</a></div>
+<div class="panel cert rv"><span>Introduction to LLaMA</span><a href="https://learn.365datascience.com/c/da55f8e872/" target="_blank" rel="noopener">Voir le certificat</a></div>
+<div class="panel cert rv"><span>Data Analysis with ChatGPT</span><a href="https://learn.365datascience.com/c/c060928dd7/" target="_blank" rel="noopener">Voir le certificat</a></div>
+<div class="panel cert rv"><span>Fully Automated MLOps</span><a href="https://learn.365datascience.com/c/2362421507/" target="_blank" rel="noopener">Voir le certificat</a></div>
+<div class="panel cert rv"><span>Intro to ChatGPT and Generative AI</span><a href="https://learn.365datascience.com/c/eb35c0e9ef/" target="_blank" rel="noopener">Voir le certificat</a></div>
+<div class="panel cert rv"><span>Intro to NLP for AI</span><a href="https://learn.365datascience.com/c/dbb2c84ea2/" target="_blank" rel="noopener">Voir le certificat</a></div>
+<div class="panel cert rv"><span>Power BI</span><a href="https://learn.365datascience.com/certificates/CC-74DFA05B56/" target="_blank" rel="noopener">Voir le certificat</a></div>
+<div class="panel cert rv"><span>Intermediate Python Programming</span><a href="https://learn.365datascience.com/c/15df24099e/" target="_blank" rel="noopener">Voir le certificat</a></div>
+<div class="panel cert rv"><span>SQL (Intermediate), HackerRank</span><a href="https://www.hackerrank.com/certificates/e51b214b426d" target="_blank" rel="noopener">Voir le certificat</a></div>
+</div></div></section>
+
+<section id="contact" class="contact"><div class="wrap rv">
+<h2><span class="n">06</span>Contact</h2>
+<p class="sub">Je cherche un stage de 3 mois en Data &amp; IA pour l'industrie. Écrivez-moi, je réponds volontiers.</p>
+<div class="btns">
+<a class="btn main" href="mailto:affakiaya4@gmail.com">affakiaya4@gmail.com</a>
+<a class="btn" href="https://www.linkedin.com/in/aya-affaki/" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" href="https://github.com/AYAAFFAKI" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="CV_Aya_Affaki.pdf" download>CV en PDF</a>
+</div></div></section>
+</main>
+<footer><div class="wrap">© 2026 Aya Affaki · Tanger, Maroc</div></footer>
+
+<script>
+(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* texte qui s'écrit */
+var phrases=["Pipelines de données fiables","Maintenance prédictive","Diagnostic de pannes par IA","Industrie 4.0"];
+var el=document.getElementById('typed');
+if(reduce){el.textContent=phrases.join(" · ");}
+else{var pi=0,ci=0,del=false;(function tick(){var p=phrases[pi];el.textContent=p.slice(0,ci);
+ if(!del&&ci<p.length){ci++;setTimeout(tick,70);}
+ else if(!del){del=true;setTimeout(tick,1500);}
+ else if(ci>0){ci--;setTimeout(tick,35);}
+ else{del=false;pi=(pi+1)%phrases.length;setTimeout(tick,300);}})();}
+
+/* apparition au défilement */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(n){io.observe(n);});
+
+/* compteurs */
+function fmt(v,t){if(t==='dec')return v.toFixed(1).replace('.',',');return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');}
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var b=e.target;cio.unobserve(b);
+ var to=parseFloat(b.dataset.to),t=b.dataset.fmt,pre=b.dataset.pre||'',suf=b.dataset.suf||'';
+ if(reduce){b.textContent=pre+fmt(to,t)+suf;return;}
+ var t0=performance.now(),d=1600;(function step(n){var k=Math.min(1,(n-t0)/d),v=to*(1-Math.pow(1-k,3));b.textContent=pre+fmt(v,t)+suf;if(k<1)requestAnimationFrame(step);})(t0);});},{threshold:.4});
+document.querySelectorAll('[data-to]').forEach(function(b){cio.observe(b);});
+
+/* schémas de flux animés */
+document.querySelectorAll('.flow').forEach(function(f){var s=f.querySelectorAll('span');if(!s.length)return;
+ if(reduce){s.forEach(function(x){x.classList.add('on');});return;}
+ var k=0;setInterval(function(){s.forEach(function(x,i){x.classList.toggle('on',i===k);});k=(k+1)%s.length;},750);});
+
+/* signal du capteur avec détection d'anomalie */
+var cv=document.getElementById('sig'),ctx=cv.getContext('2d');
+var N=220,data=[],i0=0,anom=0,flagged=[],W=0,H=0,dpr=1,lastT=0,visible=true;
+var thr=0.62;
+function resize(){var r=cv.getBoundingClientRect();dpr=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+window.addEventListener('resize',resize);resize();
+function sample(){i0++;var base=0.28*Math.sin(i0/9)+0.12*Math.sin(i0/3.1)+(Math.random()-.5)*.1;
+ if(anom<=0&&Math.random()<0.005)anom=16+Math.floor(Math.random()*8);
+ var v=base;if(anom>0){var a=Math.sin((1-anom/24)*Math.PI);v+=0.62*a+(Math.random()-.5)*.12;anom--;}
+ return v;}
+for(var q=0;q<N;q++){data.push(sample());}
+var al=document.getElementById('alarm'),hv=document.getElementById('hv'),ring=document.getElementById('ring'),tv=document.getElementById('tv'),pv=document.getElementById('pv'),ring2=document.getElementById('ring2'),ring3=document.getElementById('ring3');
+var health=94;
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ ctx.strokeStyle='rgba(143,169,176,.15)';ctx.lineWidth=1;
+ for(var g=1;g<4;g++){ctx.beginPath();ctx.moveTo(0,H*g/4);ctx.lineTo(W,H*g/4);ctx.stroke();}
+ var y=function(v){return H*0.5-v*H*0.62;};
+ ctx.setLineDash([6,5]);ctx.strokeStyle='rgba(251,191,36,.75)';ctx.beginPath();ctx.moveTo(0,y(thr));ctx.lineTo(W,y(thr));ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='rgba(251,191,36,.9)';ctx.font='11px ui-monospace,Menlo,monospace';ctx.fillText('SEUIL',6,y(thr)-5);
+ var grad=ctx.createLinearGradient(0,0,W,0);grad.addColorStop(0,'rgba(34,211,238,.15)');grad.addColorStop(1,'rgba(34,211,238,1)');
+ ctx.strokeStyle=grad;ctx.lineWidth=2;ctx.lineJoin='round';ctx.beginPath();
+ for(var k=0;k<N;k++){var x=k/(N-1)*W;k?ctx.lineTo(x,y(data[k])):ctx.moveTo(x,y(data[k]));}ctx.stroke();
+ var over=false;
+ for(var m=N-1;m>=Math.max(0,N-40);m--){if(data[m]>thr){over=true;}}
+ for(var m2=0;m2<N;m2++){if(data[m2]>thr){var xx=m2/(N-1)*W;ctx.fillStyle='rgba(248,113,113,.95)';ctx.beginPath();ctx.arc(xx,y(data[m2]),3,0,6.3);ctx.fill();}}
+ var last=data[N-1];var lx=W-2;ctx.fillStyle=last>thr?'#f87171':'#22d3ee';ctx.beginPath();ctx.arc(lx,y(last),4.5,0,6.3);ctx.fill();
+ if(over!==draw.o){draw.o=over;al.textContent=over?'ANOMALIE DÉTECTÉE':'NORMAL';al.classList.toggle('bad',over);}
+ var target=over?58:94;health+= (target-health)*0.04;
+ var hh=Math.round(health);hv.textContent=hh+'%';ring.setAttribute('stroke-dashoffset',(201*(1-health/100)).toFixed(1));ring.setAttribute('stroke',health<75?'#f87171':'#34d399');
+ var temp=62+(94-health)*0.55+Math.sin(i0/20)*1.2;tv.textContent=Math.round(temp)+'°C';ring2.setAttribute('stroke-dashoffset',(201*(1-Math.min(1,temp/110))).toFixed(1));
+ var pr=7.2-(94-health)*0.03+Math.sin(i0/15)*0.15;pv.textContent=pr.toFixed(1).replace('.',',');ring3.setAttribute('stroke-dashoffset',(201*(1-Math.min(1,pr/10))).toFixed(1));
+}
+function loop(t){if(visible&&!document.hidden){if(t-lastT>45){data.shift();data.push(sample());lastT=t;}draw();}requestAnimationFrame(loop);}
+if(reduce){for(var z=0;z<60;z++){data.shift();data.push(sample());}draw();}else{requestAnimationFrame(loop);}
+new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(cv);
+})();
+</script>
+</body>
+</html>
